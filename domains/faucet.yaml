@@ -1,0 +1,159 @@
+# Watchdog Skeleton — konfigurasi domain FAUCET (SPEC §4.3)
+#
+# Daftar sumber = PERSIS 7 faucet terverifikasi worker data, 28 Nov 2026
+# (~22:33 WIB, docs/EVIDENCE-FAUCET.md). JANGAN tambah sumber yang belum
+# terverifikasi — refresh.py membangun ulang data/faucets.json dari daftar
+# ini, jadi sumber yang tidak terverifikasi akan mencemari dataset.
+# grant: null = tidak dipublikasikan di sumber resmi (jangan ditebak).
+# QuickNode Arbitrum: grant null karena jumlah baru tampil setelah alamat
+# dimasukkan (FAQ resmi). Google Cloud: grant 0.05 ETH dikonfirmasi dari
+# tombol halaman resmi + 4 panduan independen Nov 2026 (halaman JS-gated).
+domain: faucet
+version: 2
+
+official_domains:
+  - bnbchain.org
+  - alchemy.com
+  - sepoliafaucet.com
+  - cloud.google.com
+  - coinbase.com
+  - docs.cdp.coinbase.com
+  - solana.com
+  - faucet.solana.com
+  - chain.link
+  - faucets.chain.link
+  - quicknode.com
+
+rubric:
+  weights:
+    grant: 25
+    access: 20
+    reliability: 25
+    transparency: 15
+    freshness: 15
+  verdict_bands:
+    ok_min: 70
+    caution_min: 40
+  required_fields:
+    - grant
+    - url
+    - chain
+
+sources:
+  - id: bnb-testnet-faucet
+    name: BNB Chain Testnet Faucet
+    chain: BNB Smart Chain Testnet
+    url: https://testnet.bnbchain.org/faucet-smart
+    grant: "0.3"
+    grant_unit: tBNB
+    cooldown_seconds: 86400
+    daily_cap: null
+    claim_path: masukkan alamat testnet → pilih token (tBNB / BEP-20) → klaim
+    requires:
+      - alamat wallet testnet
+      - saldo 0.002 BNB di BSC mainnet (syarat anti-bot; dilaporkan panduan independen, tidak tercantum di halaman resmi yang dibaca)
+    official_domains:
+      - bnbchain.org
+    notes: "Grant 0.3 tBNB/hari per docs.bnbchain.org; FAQ: 'you can only request 1 time per 24 hours, for all tokens'."
+
+  - id: alchemy-sepolia
+    name: Alchemy Sepolia Faucet
+    chain: Ethereum Sepolia
+    url: https://www.alchemy.com/faucets/ethereum-sepolia
+    grant: "0.1"
+    grant_unit: ETH
+    cooldown_seconds: 86400
+    daily_cap: null
+    claim_path: masukkan alamat wallet → klik Send
+    requires:
+      - alamat wallet
+      - min. 0.001 ETH di Ethereum mainnet
+      - aktivitas transaksi mainnet yang cukup
+      - saldo testnet yang rendah
+    official_domains:
+      - alchemy.com
+    notes: "Halaman resmi: 'You can request 0.1 ETH every 24 hours'; FAQ: 'No Alchemy account required'."
+
+  - id: google-cloud-sepolia
+    name: Google Cloud Web3 Faucet (Sepolia)
+    chain: Ethereum Sepolia
+    url: https://cloud.google.com/application/web3/faucet/ethereum/sepolia
+    grant: "0.05"
+    grant_unit: ETH
+    cooldown_seconds: null
+    daily_cap: null
+    claim_path: login akun Google → pilih Ethereum Sepolia → masukkan alamat wallet atau ENS → klaim
+    requires:
+      - akun Google
+      - alamat wallet atau ENS
+      - cek saldo mainnet 0.001 ETH kadang diterapkan
+    official_domains:
+      - cloud.google.com
+    notes: "Halaman JS/login-gated; grant 0.05 ETH dari tombol halaman resmi ('Get 0.05 Sepolia ETH') + 4 panduan independen Nov 2026; rate-limited per akun Google dan alamat wallet."
+
+  - id: coinbase-cdp-base-sepolia
+    name: Coinbase Developer Platform Faucet (Base Sepolia)
+    chain: Base Sepolia
+    url: https://docs.cdp.coinbase.com/faucets/introduction/welcome
+    grant: "0.0001"
+    grant_unit: ETH
+    cooldown_seconds: null
+    daily_cap: "0.1"
+    claim_path: buat akun CDP gratis → klaim via CDP Portal atau CDP SDK Faucet API
+    requires:
+      - akun Coinbase Developer Platform (gratis)
+      - klaim via CDP Portal atau SDK
+    official_domains:
+      - coinbase.com
+      - docs.cdp.coinbase.com
+    notes: "Dok resmi CDP (diperbarui 2026-11-13): ETH 1000 klaim/24 jam × 0.0001 ETH; daily_cap 0.1 ETH = turunan langsung 1000 × 0.0001; tidak ada cooldown per klaim yang dipublikasikan."
+
+  - id: solana-devnet
+    name: Solana Devnet Faucet
+    chain: Solana Devnet
+    url: https://faucet.solana.com/
+    grant: "2"
+    grant_unit: SOL
+    cooldown_seconds: 28800
+    daily_cap: null
+    claim_path: buka faucet.solana.com → pilih devnet → masukkan alamat → pilih jumlah → Confirm Airdrop
+    requires:
+      - alamat wallet Solana
+      - akun GitHub untuk limit lebih tinggi (opsional)
+    official_domains:
+      - solana.com
+      - faucet.solana.com
+    notes: "Maks. 2 request setiap 8 jam; jumlah per request umumnya 2 SOL (opsi dropdown 0.5–5 SOL). RPC airdrop publik sudah ditutup — jalur web adalah jalur resmi."
+
+  - id: chainlink-sepolia
+    name: Chainlink Faucet (Sepolia)
+    chain: Ethereum Sepolia
+    url: https://faucets.chain.link/sepolia
+    grant: "0.5"
+    grant_unit: ETH
+    cooldown_seconds: null
+    daily_cap: null
+    claim_path: pilih faucet → connect wallet (MetaMask / WalletConnect / Coinbase Wallet) → pilih ETH dan/atau LINK → login via GitHub → Send request
+    requires:
+      - connect wallet (MetaMask, WalletConnect, atau Coinbase Wallet)
+      - login via GitHub (verifikasi manusia)
+    official_domains:
+      - chain.link
+      - faucets.chain.link
+    notes: "Grant 0.5 Sepolia ETH + 25 test LINK per request (chain.link/blog/sepolia-eth + pengecekan independen 12 Nov 2026); cooldown tidak dipublikasikan di sumber mana pun → null."
+
+  - id: quicknode-arbitrum-sepolia
+    name: QuickNode Faucet (Arbitrum Sepolia)
+    chain: Arbitrum Sepolia
+    url: https://faucet.quicknode.com/arbitrum/sepolia
+    grant: null
+    grant_unit: ETH
+    cooldown_seconds: 43200
+    daily_cap: null
+    claim_path: pilih Arbitrum + Sepolia → masukkan alamat atau connect wallet → verifikasi → terima ETH
+    requires:
+      - alamat wallet atau connect wallet
+      - saldo mainnet kecil di wallet yang dipakai klaim (anti-bot)
+    official_domains:
+      - quicknode.com
+    notes: "FAQ resmi: 'You can claim ETH once every 12 hours per network, and the exact base amount for Arbitrum Sepolia is shown on the next step, once you have entered a wallet address.' Jumlah grant TIDAK dipublikasikan → null, bukan tebakan."

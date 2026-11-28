@@ -1,0 +1,43 @@
+# Bounty Watchdog
+
+> Dashboard laporan saja untuk program bug bounty gratis yang sudah
+> diverifikasi dari sumber resmi. Bagian dari Watchdog Skeleton (Kiroween
+> 2026, Skeleton Crew). Tidak pernah kirim laporan, tidak ada wallet,
+> tidak ada sign.
+
+## Rangka template (satu fondasi, dua aplikasi)
+
+1. Terima — kumpulkan info dari halaman publik, JSON API, dan RSS.
+2. Periksa — cek sumber resmi: hidup atau mati, klaim angka cocok atau tidak.
+3. Nilai — skor rubrik 0–100 dari aturan yang tertulis di config.
+4. Laporkan — tampilkan jujur di dashboard, tanpa tombol aksi.
+
+Bounty Watchdog memakai rangka ini untuk program bug bounty; Faucet
+Watchdog memakainya untuk faucet testnet.
+
+## Data
+
+- Halaman utama (HTML): /
+- Detail satu program: /bounty/[id]
+- Data JSON (semua program): /api/bounties
+- Data JSON (satu program): /api/bounties/[id]
+- Cermin Markdown: /feed.md
+
+## Kejujuran data
+
+- Status: OPEN | PAUSED | CLOSED | STALE.
+- Verdict: OK (skor >= 70) | CAUTION (40-69) | AVOID (< 40) | NEEDS HUMAN
+  (data hilang — bukan tebakan).
+- Program berbayar maksimal CAUTION; submit_fee > 0 berarti skor
+  free_to_submit = 0.
+- Data hilang ditampilkan NEEDS HUMAN; pemeriksaan gagal ditampilkan STALE.
+- Contoh yang tampil sebelum data live tersedia diberi label DEMO yang jelas.
+- Setiap item menampilkan checked_at (kapan terakhir dicek) dan sumber bukti.
+
+## Rubrik bounty (total 100)
+
+- Gratis kirim laporan (berbayar = 0): 30
+- Tanpa KYC: 20
+- Kejelasan scope: 20
+- Kejelasan hadiah (mata uang + maks + aturan): 15
+- Program buka, tenggat masih berlaku: 15

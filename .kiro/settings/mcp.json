@@ -1,0 +1,1 @@
+{"_comment":"Watchdog Skeleton tidak memakai MCP server apa pun saat ini. File ini hanya placeholder konfigurasi agar struktur .kiro/settings lengkap; server ditambahkan di sini BILA dibutuhkan nanti, TANPA kredensial (tanpa token, tanpa kunci, tanpa password). Jangan pernah menulis secret ke file ini.","mcpServers":{}}

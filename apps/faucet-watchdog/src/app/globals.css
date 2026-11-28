@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/*
+ * Faucet Watchdog — tema biru-putih, satu font di semua elemen.
+ * Teks hitam di atas putih supaya jelas dibaca, juga di layar HP.
+ * Mode gelap sengaja dimatikan: seluruh dashboard terang.
+ */
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #eef4fb;
+  color: #111111;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #111111;
+}

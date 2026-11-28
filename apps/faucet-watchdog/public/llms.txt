@@ -1,0 +1,41 @@
+# Faucet Watchdog
+
+> Dashboard laporan saja untuk faucet testnet gratis yang sudah diverifikasi
+> dari sumber resmi. Bagian dari Watchdog Skeleton (Kiroween 2026, Skeleton
+> Crew). Tidak pernah klaim, tidak ada wallet, tidak ada sign.
+
+## Rangka template (satu fondasi, dua aplikasi)
+
+1. Terima — kumpulkan info dari halaman publik, JSON API, dan RSS.
+2. Periksa — cek sumber resmi: hidup atau mati, klaim angka cocok atau tidak.
+3. Nilai — skor rubrik 0–100 dari aturan yang tertulis di config.
+4. Laporkan — tampilkan jujur di dashboard, tanpa tombol aksi.
+
+Faucet Watchdog memakai rangka ini untuk faucet testnet; Bounty Watchdog
+memakainya untuk program bug bounty.
+
+## Data
+
+- Halaman utama (HTML): /
+- Detail satu faucet: /faucet/[id]
+- Data JSON (semua faucet): /api/faucets
+- Data JSON (satu faucet): /api/faucets/[id]
+- Cermin Markdown: /feed.md
+
+## Kejujuran data
+
+- Status: LIVE | LIMITED | DOWN | STALE.
+- Verdict: OK (skor >= 70) | CAUTION (40-69) | AVOID (< 40) | NEEDS HUMAN
+  (data hilang — bukan tebakan).
+- Klaim "gratis" yang ternyata berbayar langsung AVOID apa pun skornya.
+- Data hilang ditampilkan NEEDS HUMAN; pemeriksaan gagal ditampilkan STALE.
+- Contoh yang tampil sebelum data live tersedia diberi label DEMO yang jelas.
+- Setiap item menampilkan checked_at (kapan terakhir dicek) dan sumber bukti.
+
+## Rubrik faucet (total 100)
+
+- Jumlah klaim: 25
+- Kemudahan akses (tanpa paywall / KYC / wallet-connect): 20
+- Keandalan (hidup, tanpa 429, cooldown jujur): 25
+- Keterbukaan aturan: 15
+- Kesegaran cek (dicek < 24 jam = penuh): 15

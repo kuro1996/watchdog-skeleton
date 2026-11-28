@@ -1,0 +1,133 @@
+# Watchdog Skeleton — konfigurasi domain BOUNTY (SPEC §4.3)
+#
+# Daftar sumber = PERSIS 6 program GRATIS terverifikasi worker data,
+# 28 Nov 2026 (~22:39 WIB, docs/EVIDENCE-BOUNTY.md). JANGAN tambah
+# program yang belum terverifikasi — refresh.py membangun ulang
+# data/bounties.json dari daftar ini.
+#
+# PERINGATAN (temuan worker bounty 28 Nov 2026): fee submit Immunefi
+# MENYEBAR dan NAIK sejak 23 Nov 2026 — PancakeSwap, deBridge, Synthetix,
+# Aster yang GRATIS pada 23 Nov kini $25 USDC; Hydration $50→$75, GMX
+# $25→$50. Klaim lama "Immunefi tidak memungut biaya submit" SUDAH SALAH.
+# Program berikut terverifikasi BERBAYAR pada 28 Nov 2026 dan SENGAJA
+# TIDAK MASUK daftar ini (dataset ini hanya program gratis): SP1 ($25),
+# Variational ($25), PancakeSwap ($25), deBridge ($25), Synthetix ($25),
+# Aster ($25), Hydration ($75), GMX ($50). Jangan tambahkan kembali
+# sebagai gratis — refresh akan menimpa dataset dengan angka salah.
+# Kandidat penambah dataset (terverifikasi gratis, belum masuk):
+# Immunefi — Immunefi (fee 0, KYC true, max $50.000).
+domain: bounty
+version: 2
+
+official_domains:
+  - immunefi.com
+  - hackerone.com
+  - bugcrowd.com
+
+rubric:
+  weights:
+    free_to_submit: 30
+    no_kyc: 20
+    scope: 20
+    payout: 15
+    liveness: 15
+  verdict_bands:
+    ok_min: 70
+    caution_min: 40
+  required_fields:
+    - submit_fee
+    - kyc_required
+    - scope
+    - max_reward
+    - url
+
+sources:
+  - id: immunefi-lido
+    name: Immunefi — Lido
+    platform: Immunefi
+    url: https://immunefi.com/bug-bounty/lido/information/
+    submit_fee: 0
+    fee_currency: USDC
+    kyc_required: false
+    scope: Smart contract Lido (liquid staking Ethereum) + aplikasi web/app; fokus pencegahan kehilangan dana pengguna, DoS, governance hijack, dan kebocoran data. PoC wajib untuk semua severity.
+    max_reward: "2,000,000"
+    reward_currency: USD
+    deadline: null
+    official_domains:
+      - immunefi.com
+    notes: "Fee 0 + KYC not required terverifikasi dari halaman program resmi 28 Nov 2026; hadiah maks $2.000.000."
+
+  - id: immunefi-marinade
+    name: Immunefi — Marinade
+    platform: Immunefi
+    url: https://immunefi.com/bug-bounty/marinade/information/
+    submit_fee: 0
+    fee_currency: USDC
+    kyc_required: false
+    scope: "Satu repo: liquid-staking-program Marinade di Solana (mSOL); fokus kehilangan dana stake (principal), dana governance, dan yield yang tidak diklaim. PoC wajib; testing mainnet/testnet dilarang (local-fork saja)."
+    max_reward: "250,000"
+    reward_currency: USD
+    deadline: null
+    official_domains:
+      - immunefi.com
+    notes: "Fee 0 + KYC not required + max $250.000 terverifikasi dari halaman program resmi 28 Nov 2026."
+
+  - id: immunefi-ichi
+    name: Immunefi — ICHI
+    platform: Immunefi
+    url: https://immunefi.com/bug-bounty/ichi/information/
+    submit_fee: 0
+    fee_currency: USDC
+    kyc_required: false
+    scope: 4 kontrak oneToken bernama (OneTokenFactory, OneTokenV1, Basic Null Controller, Incremental Mint Master); fokus pencegahan kehilangan dana pengguna. PoC wajib untuk semua severity.
+    max_reward: "50,000"
+    reward_currency: USD
+    deadline: null
+    official_domains:
+      - immunefi.com
+    notes: "Fee 0 + KYC not required + max $50.000 terverifikasi dari halaman program resmi 28 Nov 2026."
+
+  - id: hackerone-shopify
+    name: HackerOne — Shopify
+    platform: HackerOne
+    url: https://hackerone.com/shopify
+    submit_fee: 0
+    fee_currency: USD
+    kyc_required: true
+    scope: Platform commerce inti Shopify (admin.shopify.com, accounts, partners, checkout, shop.app, toko myshopify.com buatan sendiri); hanya boleh menguji toko yang dibuat sendiri dengan email @wearehackerone.com; PoC fungsional wajib; ada Early Access Program (invite-only, bukan syarat submit umum).
+    max_reward: "200,000"
+    reward_currency: USD
+    deadline: null
+    official_domains:
+      - hackerone.com
+    notes: "Fee 0 terverifikasi dari halaman program resmi; KYC wajib — HackerOne kini mewajibkan ID verification (Veriff) sebelum submit ke semua BBP (docs resmi)."
+
+  - id: hackerone-gitlab
+    name: HackerOne — GitLab
+    platform: HackerOne
+    url: https://hackerone.com/gitlab
+    submit_fee: 0
+    fee_currency: USD
+    kyc_required: true
+    scope: GitLab.com + source code semua produk GitLab (bounty tertinggi), lalu non-production environment dan situs statis (bounty lebih rendah); kalkulator CVSS publik untuk menghitung bounty; laporan dokumentasi keamanan $100.
+    max_reward: "35,000"
+    reward_currency: USD
+    deadline: null
+    official_domains:
+      - hackerone.com
+    notes: "Fee 0 + KYC wajib terverifikasi; max $35.000 didukung kalkulator CVSS resmi GitLab + tracker + payout nyata CVE-2023-7028 (tabel reward halaman tidak ter-render via fetch — verifikasi ulang via browser live bila perlu bukti lebih kuat)."
+
+  - id: bugcrowd-openai
+    name: Bugcrowd — OpenAI
+    platform: Bugcrowd
+    url: https://bugcrowd.com/engagements/openai
+    submit_fee: 0
+    fee_currency: USD
+    kyc_required: true
+    scope: ChatGPT (web/desktop), API Platform, Codex CLI, Dots; 13 aset in scope (chatgpt.com, api.openai.com, platform.openai.com, *.openai.com, dsb.). Model safety/jailbreak/halusinasi OUT; sandbox escape, kebocoran data lintas-akun, dan bypass kontrol produk in scope.
+    max_reward: "172,000"
+    reward_currency: USD
+    deadline: null
+    official_domains:
+      - bugcrowd.com
+    notes: "Fee 0 terverifikasi; KYC wajib (biometric + ID card sebelum submit, aturan MBB Bugcrowd); max $172.000 = ceiling dengan bonus, base exceptional $100.000."

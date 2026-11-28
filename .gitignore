@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.db
+.venv/
+venv/
+
+# Node (dashboard apps/)
+node_modules/
+.next/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Demo output lokal (video direkam belakangan oleh koordinator)
+demo-output/

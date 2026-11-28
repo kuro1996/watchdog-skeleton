@@ -1,0 +1,1 @@
+{"action":{"command":"python3 run_tests.py","timeoutSeconds":120,"workingDirectory":"${workspaceFolder}"},"description":"Jalankan tes unit setiap kali file Python di skeleton/ atau tests/ disimpan.","event":"onSave","match":{"paths":["skeleton/**/*.py","tests/**/*.py"]},"name":"on-save-run-tests","onFailure":"Tampilkan output tes; JANGAN lanjutkan klaim selesai sebelum hijau."}

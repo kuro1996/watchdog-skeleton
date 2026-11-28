@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Watchdog Atom</title>
+  <entry>
+    <title>Update faucet C</title>
+    <link href="https://example.org/faucet-c"/>
+    <updated>2026-11-28T12:00:00Z</updated>
+    <summary>Grant faucet C naik menjadi 0.5 tBNB per klaim.</summary>
+  </entry>
+</feed>
