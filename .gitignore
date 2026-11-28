@@ -17,3 +17,7 @@ build/
 
 # Demo output lokal (video direkam belakangan oleh koordinator)
 demo-output/
+
+# Workflow refresh sengaja TIDAK di-push (token gh tanpa scope workflow;
+# pasang via web UI GitHub — lihat docs/LIVE-DATA.md)
+.github/workflows/refresh.yml
