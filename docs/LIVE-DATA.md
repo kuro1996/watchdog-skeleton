@@ -62,3 +62,26 @@ data/*.json → public/data/)  →  tampil "Data live" + generated_at
       (butuh proyek Vercel terhubung ke repo — `vercel git connect`
       atau sambungkan di dashboard Vercel).
 - [ ] Kedua URL live menampilkan "Data live" + `generated_at` terbaru.
+
+## Instalasi workflow refresh (catatan 28 Nov 2026)
+
+`.github/workflows/refresh.yml` **belum ada di GitHub** — push pertama
+ditolak GitHub karena token `gh` yang tersedia adalah OAuth App tanpa
+scope `workflow` (kesalahan yang sama pernah terjadi di Mint Watchdog,
+commit 5846e64). File tersimpan di dua tempat:
+
+1. Lokal (untracked): `.github/workflows/refresh.yml` di repo ini.
+2. Salinan: `~/workspace/kiroween/watchdog-skeleton-refresh.yml`.
+
+Dua cara memasangnya (pilih satu):
+
+- **Via web UI GitHub** (pola Mint Watchdog — `data-refresh.yml` mereka
+  masuk lewat cara ini): buka repo → Add file → Upload files →
+  unggah `refresh.yml` ke `.github/workflows/`.
+- **Via token berscope workflow:** `gh auth refresh -s workflow`
+  (butuh persetujuan Bos di browser), lalu
+  `git add .github/workflows/refresh.yml && git commit && git push`.
+
+Sampai workflow terpasang, dataset live adalah snapshot 28 Nov 2026
+yang ikut ter-commit di `data/*.json` + `apps/*/public/data/`; refresh
+otomatis belum berjalan.
