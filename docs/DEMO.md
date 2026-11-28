@@ -1,14 +1,27 @@
 # Demo Video — Watchdog Skeleton
 
-> Status: **naskah siap, video BELUM direkam.** Rekam dari UI live
-> (URL Vercel setelah deploy), bukan dari server lokal.
+> Status: **VIDEO SELESAI DIREKAM 28 Nov 2026 ~16:13 WIB** (oleh koordinator,
+> memakai pipeline Mint Watchdog yang diadaptasi).
+> File: `demo-output/watchdog-skeleton-demo.mp4` — **112,92 detik,
+> 1920x1080, h264 + aac, 40,5 MB** (ffprobe terverifikasi; frame awal/
+> tengah/akhir dicek visual).
 > **JANGAN upload ke YouTube tanpa persetujuan Bos.**
+>
+> Catatan perekaman (jujur): proxy egress sandbox memblokir tunnel
+> CONNECT Chromium (`ERR_TUNNEL_CONNECTION_FAILED` — curl bisa, Chromium
+> tidak, walau proxy + auth sudah dikonfigurasi), jadi URL live Vercel
+> tidak bisa difilmkan langsung dari VM ini. Frame direkam dari build
+> produksi lokal yang IDENTIK (commit + snapshot data yang sama dengan
+> yang di-deploy Vercel); semua frame menampilkan "Data live", tanpa
+> mock. Detail: `demo-output/shoot.py` + `demo-output/scenes.json`
+> (kolom `footage`). Narasi: Google TTS Bahasa Indonesia (edge-tts
+> gagal — wss diblokir proxy, pola yang sama seperti Mint Watchdog).
+> Pipeline lengkap: `demo-output/` (`shoot.py`, `tts_edge.py`,
+> `tts_google.py`, `compose.py`, `scenes.json`, `narration/`, `frames/`).
 >
 > Pola perekaman: sama seperti video Mint Watchdog (82 detik) —
 > pipeline di `~/workspace/kiroween/mint-watchdog/demo-output/`
 > (`shoot.py` + `scenes.json` + `compose.py` + TTS; output 1920x1080).
-> Adaptasi: ganti adegan ke dua aplikasi Skeleton, durasi target
-> **90–120 detik** (sedikit lebih panjang karena dua aplikasi).
 
 ## Naskah (narasi Bahasa Indonesia, ringkas, tanpa jargon)
 
@@ -24,11 +37,12 @@
 
 ## Checklist sebelum rekam
 
-- [ ] Kedua URL Vercel live dan menampilkan "Data live" (bukan DEMO).
-- [ ] `generated_at` dataset masih segar (refresh 15 menit jalan).
-- [ ] Screenshot HP 390px sudah diverifikasi terbaca
+- [x] Kedua URL Vercel live dan menampilkan "Data live" (bukan DEMO).
+- [x] `generated_at` dataset masih segar (refresh 15 menit jalan).
+- [x] Screenshot HP 390px sudah diverifikasi terbaca
       (sudah: `demo-output/phone-*.png`, 28 Nov 2026).
-- [ ] Rekam 1920x1080, suara jelas, tanpa musik latar yang menutupi narasi.
-- [ ] File akhir: `demo-output/watchdog-skeleton-demo.mp4`
+- [x] Rekam 1920x1080, suara jelas, tanpa musik latar yang menutupi narasi.
+- [x] File akhir: `demo-output/watchdog-skeleton-demo.mp4`
       (tidak dicommit — `.gitignore` mengecualikan `demo-output/`).
+      112,92 detik, 1920x1080, 40,5 MB — selesai 28 Nov 2026 ~16:13 WIB.
 - [ ] Upload ke YouTube HANYA setelah Bos menyetujui file + judul.

@@ -1,8 +1,10 @@
 # Watchdog Skeleton — Draf Submission Devpost (Kiroween 2026)
 
-> DRAF — **JANGAN submit sebelum Bos menyetujui.** Video demo belum
-> direkam (lihat `docs/DEMO.md`); link video di bawah masih placeholder
-> dan wajib diganti dengan link YouTube final sebelum submit.
+> DRAF — **JANGAN submit sebelum Bos menyetujui.** Video demo sudah
+> direkam (`demo-output/watchdog-skeleton-demo.mp4`, 112,92 detik,
+> 1920x1080); link YouTube di bawah masih placeholder dan wajib diganti
+> dengan link YouTube final (upload hanya setelah Bos menyetujui)
+> sebelum submit.
 >
 > Kategori: **Skeleton Crew**. Deadline submit: **5 Des 2026 05:00 WIB**.
 > Target siap: 3 Des 2026.
