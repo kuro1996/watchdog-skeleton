@@ -105,8 +105,8 @@ was not used for).
 
 ## Link
 
-- Demo (Faucet Watchdog): **TODO — URL Vercel faucet**
-- Demo (Bounty Watchdog): **TODO — URL Vercel bounty**
+- Demo (Faucet Watchdog): https://watchdog-skeleton-faucet.vercel.app
+- Demo (Bounty Watchdog): https://watchdog-skeleton-bounty.vercel.app
 - Repo: https://github.com/kuro1996/watchdog-skeleton
 - Video demo: **TODO — link YouTube (belum direkam, lihat `docs/DEMO.md`)**
 
