@@ -1,0 +1,41 @@
+# Refresh data Watchdog Skeleton setiap 15 menit.
+# Menjalankan skeleton/refresh.py (fetch sumber publik, verifikasi ulang,
+# regenerasi data/*.json) lalu commit HANYA bila data berubah.
+# Tanpa secret: workflow ini tidak memakai token/kunci apa pun selain
+# GITHUB_TOKEN bawaan Actions (untuk push commit).
+
+name: refresh-data
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh datasets
+        run: python3 -m skeleton.refresh
+
+      - name: Run tests (data hasil refresh harus tetap konsisten)
+        run: python3 run_tests.py
+
+      - name: Commit bila data berubah
+        run: |
+          git config user.name "watchdog-skeleton-bot"
+          git config user.email "watchdog-skeleton-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "data: refresh otomatis $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
