@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:52:39.040176+00:00",
+  "generated_at": "2026-12-05T01:38:54.039364+00:00",
   "generator": "skeleton/refresh.py",
   "items": [
     {
@@ -19,7 +19,7 @@
       "status": "LIVE",
       "evidence": {
         "url": "https://testnet.bnbchain.org/faucet-smart",
-        "checked_at": "2026-12-04T18:52:39.040176+00:00",
+        "checked_at": "2026-12-05T01:38:54.039364+00:00",
         "observed": "liveness=PASS (HTTP 200, 4865 karakter konten terlihat); official_source=PASS (host testnet.bnbchain.org cocok dengan domain resmi bnbchain.org); claim_number=PASS (grant 0.3 ditemukan di halaman); claim_number=PASS (cooldown_jam 24.0 ditemukan di halaman)",
         "human_observed": "Halaman resmi memuat (judul 'BNB Smart Chain (BSC) Testnet Faucet'); FAQ: 'you can only request 1 time per 24 hours, for all tokens'. Dok resmi docs.bnbchain.org/bnb-smart-chain/developers/faucet/: 'Limits: Each user can receive up to 0.3 tBNB per day'."
       },
@@ -52,7 +52,7 @@
       "status": "LIVE",
       "evidence": {
         "url": "https://www.alchemy.com/faucets/ethereum-sepolia",
-        "checked_at": "2026-12-04T18:52:39.040176+00:00",
+        "checked_at": "2026-12-05T01:38:54.039364+00:00",
         "observed": "liveness=PASS (HTTP 200, 5095 karakter konten terlihat); official_source=PASS (host www.alchemy.com cocok dengan domain resmi alchemy.com); claim_number=PASS (grant 0.1 ditemukan di halaman); claim_number=PASS (cooldown_jam 24.0 ditemukan di halaman)",
         "human_observed": "Halaman resmi memuat; teks halaman: 'You can request 0.1 ETH every 24 hours'; FAQ: 'No Alchemy account required'; syarat kelayakan: min. 0.001 ETH di mainnet + aktivitas mainnet + saldo testnet rendah; 'daily limit per address... resets every 24 hours'."
       },
@@ -84,7 +84,7 @@
       "status": "LIVE",
       "evidence": {
         "url": "https://cloud.google.com/application/web3/faucet/ethereum/sepolia",
-        "checked_at": "2026-12-04T18:52:39.040176+00:00",
+        "checked_at": "2026-12-05T01:38:54.039364+00:00",
         "observed": "liveness=FAIL (konten terlalu tipis (89 karakter terlihat)); official_source=PASS (host cloud.google.com cocok dengan domain resmi cloud.google.com); claim_number=FAIL (grant 0.05 TIDAK ditemukan di halaman); konten terlalu tipis untuk crawl (kemungkinan JS-gated); status dipertahankan dari verifikasi terakhir",
         "human_observed": "Halaman resmi berjudul 'Ethereum Sepolia Faucet' memuat, tetapi isinya JS/login-gated sehingga angka grant tidak terbaca dari crawl. Grant 0.05 Sepolia ETH per request dikonfirmasi dari tombol halaman resmi ('Get 0.05 Sepolia ETH', tangkapan layar) dan panduan independen Nov 2026 (metana.io, bitrue.com, zily.io, cryptonewseth.com) yang semuanya menyebut 0.05 ETH; batas 'rate-limited per Google account and wallet address'."
       },
@@ -115,8 +115,8 @@
       "status": "LIVE",
       "evidence": {
         "url": "https://docs.cdp.coinbase.com/faucets/introduction/welcome",
-        "checked_at": "2026-12-04T18:52:39.040176+00:00",
-        "observed": "liveness=PASS (HTTP 200, 296130 karakter konten terlihat); official_source=PASS (host docs.cdp.coinbase.com cocok dengan domain resmi coinbase.com); claim_number=PASS (grant 0.0001 ditemukan di halaman)",
+        "checked_at": "2026-12-05T01:38:54.039364+00:00",
+        "observed": "liveness=PASS (HTTP 200, 296126 karakter konten terlihat); official_source=PASS (host docs.cdp.coinbase.com cocok dengan domain resmi coinbase.com); claim_number=PASS (grant 0.0001 ditemukan di halaman)",
         "human_observed": "Dok resmi CDP (diperbarui 2026-11-13): tabel EVM 'ETH | Native | 1000 [klaim per 24 jam] | 0.0001 ETH'; juga 1 USDC × 10 klaim/hari, 1 EURC × 10, 0.0001 cbBTC × 100. Jaringan didukung: Base Sepolia, Ethereum Sepolia, Solana Devnet. daily_cap 0.1 ETH = turunan langsung 1000 × 0.0001 ETH dari tabel resmi; tidak ada cooldown per klaim yang dipublikasikan (batas berupa jumlah klaim/hari)."
       },
       "score": {
@@ -146,7 +146,7 @@
       "status": "LIVE",
       "evidence": {
         "url": "https://faucet.solana.com/",
-        "checked_at": "2026-12-04T18:52:39.040176+00:00",
+        "checked_at": "2026-12-05T01:38:54.039364+00:00",
         "observed": "liveness=PASS (HTTP 200, 1039 karakter konten terlihat); official_source=PASS (host faucet.solana.com cocok dengan domain resmi solana.com); claim_number=PASS (grant 2 ditemukan di halaman); claim_number=PASS (cooldown_jam 8.0 ditemukan di halaman)",
         "human_observed": "Halaman resmi memuat (judul 'Solana Devnet Faucet - Airdrop SOL'; 'Sign in with your GitHub account to unlock a higher airdrop limit'). Batas 'maks. 2 request setiap 8 jam' dikonfirmasi panduan independen yang memeriksa langsung 25 Nov 2026 (mexc.com) dan Nov 2026 (datawallet.com, solstackxyz.medium.com); jumlah per request umumnya 2 SOL (metaplex: 'up to 2 SOL per request'; opsi dropdown 0.5–5 SOL dilaporkan panduan lama). RPC airdrop publik (solana airdrop) sudah ditutup — jalur web faucet adalah jalur resmi."
       },
@@ -177,7 +177,7 @@
       "status": "LIVE",
       "evidence": {
         "url": "https://faucets.chain.link/sepolia",
-        "checked_at": "2026-12-04T18:52:39.040176+00:00",
+        "checked_at": "2026-12-05T01:38:54.039364+00:00",
         "observed": "liveness=PASS (HTTP 200, 4023 karakter konten terlihat); official_source=PASS (host faucets.chain.link cocok dengan domain resmi chain.link); claim_number=PASS (grant 0.5 ditemukan di halaman)",
         "human_observed": "Halaman resmi memuat ('Get testnet tokens on the Ethereum Sepolia network'); langkah resmi: pilih faucet → connect wallet → terima token. Grant 0.5 Sepolia ETH + 25 test LINK per request dikonfirmasi panduan resmi chain.link/blog/sepolia-eth dan pengecekan independen halaman faucet 12 Nov 2026 (metana.io, cryptogloss.io, eco.com); cooldown tidak dipublikasikan di sumber mana pun → null."
       },
@@ -208,7 +208,7 @@
       "status": "LIVE",
       "evidence": {
         "url": "https://faucet.quicknode.com/arbitrum/sepolia",
-        "checked_at": "2026-12-04T18:52:39.040176+00:00",
+        "checked_at": "2026-12-05T01:38:54.039364+00:00",
         "observed": "liveness=PASS (HTTP 200, 4317 karakter konten terlihat); official_source=PASS (host faucet.quicknode.com cocok dengan domain resmi quicknode.com); claim_number=STALE (grant tidak dipublikasikan di sumber); claim_number=PASS (cooldown_jam 12.0 ditemukan di halaman)",
         "human_observed": "Halaman resmi memuat; FAQ resmi: 'You can claim ETH once every 12 hours per network, and the exact base amount for Arbitrum Sepolia is shown on the next step, once you have entered a wallet address.' — jumlah grant TIDAK dipublikasikan di halaman (hanya muncul setelah alamat dimasukkan) → grant null, bukan tebakan. 'The base drip is free and requires no Quicknode account or post on X. We do require a small mainnet balance.' Post X menggandakan drip (opsional); pelanggan berbayar sampai 4x (opsional, bukan syarat klaim gratis)."
       },
