@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T20:13:37.674256+00:00",
+  "generated_at": "2026-12-26T00:13:41.692939+00:00",
   "generator": "skeleton/refresh.py",
   "items": [
     {
@@ -17,7 +17,7 @@
       "status": "OPEN",
       "evidence": {
         "url": "https://immunefi.com/bug-bounty/lido/information/",
-        "checked_at": "2026-12-25T20:13:37.674256+00:00",
+        "checked_at": "2026-12-26T00:13:41.692939+00:00",
         "observed": "liveness=PASS (HTTP 200, 11513 karakter konten terlihat); official_source=PASS (host immunefi.com cocok dengan domain resmi immunefi.com)",
         "human_observed": "Halaman program resmi termuat; payload RSC: \"isPayToSubmit\":false, \"payToSubmitFeeUsdc\":null, \"pausedAt\":null, \"kyc\":false, \"maxBounty\":2000000. Teks halaman: 'KYC not required — No KYC information is required for payout processing.' Rewards: Critical Max $2,000,000 Min $50,000; payout USDC/USDS/DAI/USDT di Ethereum. Skor selaras mesin rubrik skeleton/score/rubric.py: scope clear (>=40 karakter), payout clear (max + currency), liveness 7 (deadline null, status OPEN)."
       },
@@ -46,7 +46,7 @@
       "status": "OPEN",
       "evidence": {
         "url": "https://immunefi.com/bug-bounty/marinade/information/",
-        "checked_at": "2026-12-25T20:13:37.674256+00:00",
+        "checked_at": "2026-12-26T00:13:41.692939+00:00",
         "observed": "liveness=PASS (HTTP 200, 8354 karakter konten terlihat); official_source=PASS (host immunefi.com cocok dengan domain resmi immunefi.com)",
         "human_observed": "Halaman program resmi termuat; payload RSC: \"isPayToSubmit\":false, \"payToSubmitFeeUsdc\":null, \"pausedAt\":null, \"kyc\":false, \"maxBounty\":250000. Teks halaman: 'KYC not required — No KYC information is required for payout processing.' Rewards: Critical up to $250,000 (10% dana terdampak, min $50,000); payout dalam mSOL/MNDE (didenominasi USD); Medium/Low tidak dibayar. Skor selaras mesin rubrik: scope clear, payout clear, liveness 7 (deadline null)."
       },
@@ -75,7 +75,7 @@
       "status": "OPEN",
       "evidence": {
         "url": "https://immunefi.com/bug-bounty/ichi/information/",
-        "checked_at": "2026-12-25T20:13:37.674256+00:00",
+        "checked_at": "2026-12-26T00:13:41.692939+00:00",
         "observed": "liveness=PASS (HTTP 200, 7518 karakter konten terlihat); official_source=PASS (host immunefi.com cocok dengan domain resmi immunefi.com)",
         "human_observed": "Halaman program resmi termuat; payload RSC: \"isPayToSubmit\":false, \"payToSubmitFeeUsdc\":null, \"pausedAt\":null, \"kyc\":false, \"maxBounty\":50000. Teks halaman: 'KYC not required — No KYC information is required for payout processing.' Rewards flat: Critical $50,000, High $20,000, Medium $5,000, Low $1,000; payout USDC s.d. $10,000, sisanya xICHI; Critical dicicil 6 bulan via Sablier. Skor selaras mesin rubrik: scope clear, payout clear, liveness 7 (deadline null)."
       },
@@ -101,7 +101,7 @@
       "max_reward": "200,000",
       "reward_currency": "USD",
       "deadline": null,
-      "status": "OPEN",
+      "status": "STALE",
       "evidence": {
         "url": "https://hackerone.com/shopify",
         "checked_at": "2026-12-25T20:13:37.674256+00:00",
@@ -130,7 +130,7 @@
       "max_reward": "35,000",
       "reward_currency": "USD",
       "deadline": null,
-      "status": "OPEN",
+      "status": "STALE",
       "evidence": {
         "url": "https://hackerone.com/gitlab",
         "checked_at": "2026-12-25T20:13:37.674256+00:00",
@@ -162,7 +162,7 @@
       "status": "OPEN",
       "evidence": {
         "url": "https://bugcrowd.com/engagements/openai",
-        "checked_at": "2026-12-25T20:13:37.674256+00:00",
+        "checked_at": "2026-12-26T00:13:41.692939+00:00",
         "observed": "liveness=FAIL (konten terlalu tipis (71 karakter terlihat)); official_source=PASS (host bugcrowd.com cocok dengan domain resmi bugcrowd.com); konten terlalu tipis untuk crawl (kemungkinan JS-gated); status dipertahankan dari verifikasi terakhir",
         "human_observed": "Halaman program resmi Bugcrowd termuat (721 baris): scope 13 aset + aturan detail; pengumuman program di halaman yang sama: 'Exceptional findings can now earn up to $172,000 with bonuses!' dan 'These changes are already LIVE on Bugcrowd, effective November 2, 2026!'. Pengumuman resmi OpenAI (openai.com/index/rewarding-defenders-with-bigger-bug-bounties/): 'A critical vulnerability in a core product such as ChatGPT, Codex, or the API Platform will now earn up to $30,000. Exceptional critical findings on those targets remain eligible for up to $100,000, and now up to $172,000 with bonuses.' max_reward dicatat $172,000 (ceiling dengan bonus; base exceptional $100,000). Submit gratis: tidak ada fee yang dinyatakan; Bugcrowd tidak memungut fee per laporan dari researcher. KYC: WAJIB sebelum submit — researcher yang mencoba melapor ke program OpenAI diminta biometric + ID card sebelum submit (laporan Nov 2026, community.openai.com via Hacker News); aturan Bugcrowd (docs.bugcrowd.com): IDV mandatory sebelum submit ke Managed Bug Bounty (MBB) programs — program OpenAI berperilaku sebagai MBB. Skor selaras mesin rubrik: scope clear, payout clear, liveness 7 (deadline null)."
       },
